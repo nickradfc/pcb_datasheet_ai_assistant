@@ -1,0 +1,27 @@
+# Core PDF processing libraries
+PyMuPDF>=1.23.0
+pdfplumber>=0.10.0
+camelot-py>=0.11.0
+tabula-py>=2.8.0
+
+# OCR and deep learning libraries
+paddlepaddle>=2.5.0
+paddleocr>=2.7.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Layout analysis and structure
+unstructured>=0.10.0
+unstructured[pdf]>=0.10.0
+
+# LLM integration
+openai>=1.0.0
+
+# Additional dependencies for better table extraction
+ghostscript>=0.7
+Pillow>=10.0.0
+pandas>=2.0.0
+
+# Optional: For better performance
+torch>=2.0.0
+torchvision>=0.15.0
