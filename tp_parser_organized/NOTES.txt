@@ -1,0 +1,44 @@
+TODO:
+
+1. Add page indication for each extracted object
+2. Add AI agents to act on validation data and act on it (re-run extractions, change of parameters, for better results, etc.)
+┌─────────────────────────────────────────────────────────────────┐
+│                    Current AI Behavior                          │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  1. Extract Data (Multiple Methods)                            │
+│     ↓                                                           │
+│  2. Validate Quality                                            │
+│     ↓                                                           │
+│  3. AI Receives Validation Scores                               │
+│     ↓                                                           │
+│  4. AI Provides Analysis & Insights                             │
+│     ↓                                                           │
+│  5. AI Adds Enhancement Metadata                                │
+│     ↓                                                           │
+│  6. ❌ AI DOES NOT Re-Extract or Modify Process                │
+│     ❌ AI DOES NOT Adjust Parameters                            │
+│     ❌ AI DOES NOT Switch Methods                               │
+│     ❌ AI DOES NOT Optimize Extraction                          │
+│                                                                 │
+│  Result: AI is a "Smart Analyst" not a "Smart Operator"        │
+└─────────────────────────────────────────────────────────────────┘
+Currently, the AI is a "Smart Analyst" - it:
+- Receives validation scores
+- Analyzes data quality issues
+- Provides insights and recommendations
+- Adds enhancement metadata
+- Does NOT act on validation results to improve extraction
+The AI could become a "Smart Operator" by:
+- Automatically re-extracting when quality is poor
+- Adjusting extraction parameters based on validation scores
+- Optimizing method selection for better results
+- Continuously improving extraction quality
+
+Aspect	Current State	Future Potential
+Validation Usage	Passive analysis only	Active process optimization
+Re-Extraction	❌ Never happens	✅ AI-triggered when needed
+Parameter Adjustment	❌ Fixed parameters	✅ AI-optimized parameters
+Method Selection	❌ All methods always run	✅ AI-chooses best method
+Quality Improvement	❌ Analysis only	✅ Continuous optimization
+User Experience	Static results	Dynamic, improving results
