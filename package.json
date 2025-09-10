@@ -1,0 +1,24 @@
+{
+  "name": "pcb-datasheet-parser",
+  "version": "1.0.0",
+  "description": "AI-powered PCB component datasheet parser with content extraction and interactive chat assistant",
+  "main": "src/runner.ts",
+  "scripts": {
+    "start": "ts-node src/runner.ts",
+    "dev": "ts-node --watch src/runner.ts",
+    "assistant": "ts-node src/llmAssistant.ts",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "openai": "^5.19.1",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/pdf-parse": "^1.1.4",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "author": "",
+  "license": "MIT"
+}

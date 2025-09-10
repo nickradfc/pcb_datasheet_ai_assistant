@@ -1,0 +1,35 @@
+# Node.js dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Coverage directory
+coverage/
+
+# Temporary files
+tmp/
+temp/
+input_files/
+results/
+
+# Runtime data
+*.pid
+*.seed
