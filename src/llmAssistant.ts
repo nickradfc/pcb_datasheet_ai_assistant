@@ -35,15 +35,15 @@ export class LLMAssistant {
    */
   async loadDatasheetContent(filePath: string): Promise<void> {
     try {
-      console.log(`📖 Loading datasheet content from: ${filePath}`);
+      console.log(`Loading datasheet content from: ${filePath}`);
       this.datasheetContent = await readFile(filePath, 'utf-8');
       
       // Detect component category using LLM analysis
-      console.log('🤖 Analyzing component category using LLM...');
+      console.log('Analyzing component category using LLM...');
       this.componentCategory = await ComponentCategoryUtils.identifyComponentCategory(this.datasheetContent, this.openai);
       
-      console.log(`✅ Loaded datasheet content (${this.datasheetContent.length} characters)`);
-      console.log(`🔍 Detected component category: ${this.componentCategory}`);
+      console.log(`Loaded datasheet content (${this.datasheetContent.length} characters)`);
+      console.log(`Detected component category: ${this.componentCategory}`);
     } catch (error) {
       throw new Error(`Failed to load datasheet content: ${error}`);
     }
@@ -57,8 +57,8 @@ export class LLMAssistant {
     const categoryPrompt = this.getCategorySpecificPrompt();
     
     // Show category and combined prompt
-    console.log(`\n🔍 Component Category: ${this.componentCategory}`);
-    console.log('\n📝 System Prompt:');
+    console.log(`\nComponent Category: ${this.componentCategory}`);
+    console.log('\nSystem Prompt:');
     console.log('='.repeat(80));
     console.log(basePrompt);
     if (categoryPrompt.length > 0) {
@@ -100,7 +100,7 @@ ${this.datasheetContent}`;
         content: userMessage
       });
 
-      console.log('🤖 Thinking...');
+      console.log('Thinking...');
 
       // Call OpenAI API
       const completion = await this.openai.chat.completions.create({
@@ -139,27 +139,15 @@ ${this.datasheetContent}`;
    * Start interactive chat session
    */
   async startInteractiveChat(): Promise<void> {
-    console.log('\n🎯 PCB Datasheet Assistant Ready!');
-    console.log('💡 Ask me anything about the loaded PCB component datasheet.');
-    console.log('📋 Examples:');
-    console.log('   • What are the key features of this component?');
-    console.log('   • What is the operating voltage range?');
-    console.log('   • How do I configure the I2C interface?');
-    console.log('   • What are the timing requirements?');
-    console.log('   • What package options are available?');
-    console.log('\n💬 Type "exit" to quit, "clear" to clear conversation history\n');
-
     while (true) {
-      const userInput = await this.getUserInput('🔍 Your question: ');
+      const userInput = await this.getUserInput('Your question: ');
       
       if (userInput.toLowerCase() === 'exit') {
-        console.log('\n👋 Goodbye! Thanks for using PCB Datasheet Assistant.');
         break;
       }
       
       if (userInput.toLowerCase() === 'clear') {
         this.conversation = [];
-        console.log('\n🧹 Conversation history cleared.\n');
         continue;
       }
 
@@ -169,10 +157,10 @@ ${this.datasheetContent}`;
 
       try {
         const response = await this.sendMessage(userInput);
-        console.log('\n🤖 Assistant:', response);
+        console.log('\nAssistant:', response);
         console.log('\n' + '─'.repeat(80) + '\n');
       } catch (error) {
-        console.error('\n❌ Error:', error);
+        console.error('\nError:', error);
         console.log('\n' + '─'.repeat(80) + '\n');
       }
     }
@@ -210,11 +198,11 @@ ${this.datasheetContent}`;
  * CLI function to start the interactive assistant
  */
 export async function startAssistantCLI(): Promise<void> {
-  console.log('🚀 Starting PCB Datasheet Assistant...');
+  console.log('Starting PCB Datasheet Assistant...');
   
   // Check for OpenAI API key
   if (!process.env.OPENAI_API_KEY) {
-    console.error('❌ Error: OPENAI_API_KEY environment variable is required');
+    console.error('Error: OPENAI_API_KEY environment variable is required');
     console.error('Please set your OpenAI API key:');
     console.error('export OPENAI_API_KEY="your-api-key-here"');
     process.exit(1);
@@ -232,7 +220,7 @@ export async function startAssistantCLI(): Promise<void> {
       .reverse(); // Most recent first
     
     if (llmFiles.length === 0) {
-      console.error('❌ No LLM-parsed content files found in results directory');
+      console.error('No LLM-parsed content files found in results directory');
       console.error('Please run the PDF parser first: npm start');
       process.exit(1);
     }
@@ -241,7 +229,7 @@ export async function startAssistantCLI(): Promise<void> {
     // console.log(`📖 Using LLM-parsed content: ${llmFiles[0]}`);
     
     // Commented out hardcoded path for debugging
-    const datasheetPath = join(process.cwd(), 'results', 'llm-parsed-content-2025-09-10T21-46-24-971Z.txt');
+    const datasheetPath = join(process.cwd(), 'results', 'llm-parsed-content-2025-09-11T00-00-25-352Z.txt');
     
     await assistant.loadDatasheetContent(datasheetPath);
     
@@ -249,7 +237,7 @@ export async function startAssistantCLI(): Promise<void> {
     await assistant.startInteractiveChat();
 
   } catch (error) {
-    console.error('💥 Failed to start assistant:', error);
+    console.error('Failed to start assistant:', error);
     process.exit(1);
   }
 }
@@ -257,7 +245,7 @@ export async function startAssistantCLI(): Promise<void> {
 // CLI entry point
 if (require.main === module) {
   startAssistantCLI().catch(error => {
-    console.error('💥 Unhandled error:', error);
+    console.error('Unhandled error:', error);
     process.exit(1);
   });
 }

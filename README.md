@@ -56,3 +56,17 @@ npm run type-check
                               │ • Category detection    │
                               └─────────────────────────┘
 ```
+
+## File Structure & Responsibilities
+
+### Core Application Files
+- **`src/runner.ts`** - Main orchestrator that coordinates PDF processing and content extraction pipeline
+- **`src/llmAssistant.ts`** - Interactive chat interface that provides AI-powered Q&A functionality for datasheet analysis
+- **`src/prompts.ts`** - Centralized prompt templates and system instructions for LLM interactions
+
+### Extraction Components
+- **`src/extractors/pdfExtractor.ts`** - Raw PDF processing engine that extracts text, metadata, and component summaries from datasheet PDFs
+- **`src/extractors/llmContentExtractor.ts`** - Content formatter that converts extracted PDF data into structured sections optimized for LLM consumption
+
+### Utilities
+- **`src/utils/componentCategoryUtils.ts`** - Component classification system that identifies PCB component types and provides category-specific analysis prompts
